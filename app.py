@@ -82,13 +82,18 @@ def generate_ai_panel_bytes(prompt: str, seed: int) -> bytes | None:
 
 
 def find_local_image(base_path: str) -> str | None:
-    """Tìm ảnh do người dùng tự upload với nhiều định dạng khác nhau."""
-    for ext in ["", ".webp", ".png", ".jpg", ".jpeg"]:
-        full_path = f"{base_path}{ext}"
-        if os.path.exists(full_path) and os.path.isfile(full_path):
-            return full_path
-    return None
+    """Tự động tìm ảnh bất kể chữ hoa/thường hay nằm ở assets/ hay assets/tap_1/."""
+    target_name = os.path.basename(base_path).lower()  # ví dụ: "panel_1"
+    search_dirs = [os.path.dirname(base_path), "assets"]
+    valid_exts = (".webp", ".png", ".jpg", ".jpeg", ".jfif")
 
+    for folder in search_dirs:
+        if os.path.exists(folder) and os.path.isdir(folder):
+            for fname in os.listdir(folder):
+                name_no_ext, ext = os.path.splitext(fname)
+                if name_no_ext.lower() == target_name and ext.lower() in valid_exts:
+                    return os.path.join(folder, fname)
+    return None
 
 def draw_speech_bubbles(img: Image.Image, bubbles: list) -> Image.Image:
     """Vẽ bong bóng lời thoại kiểu truyện tranh trực tiếp lên bức ảnh."""
