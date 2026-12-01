@@ -1,0 +1,44 @@
+[
+  {
+    "id": "tap_1",
+    "title": "Tập 1: Bảng cân đối kế toán lệch 1 đồng lúc nửa đêm",
+    "series": "Nhật ký Mùa Bận",
+    "author": "Kế Kiểm Studio AI",
+    "panels": [
+      {
+        "panel_number": 1,
+        "image": "assets/tap_1/panel_1.webp",
+        "scene": "01:45 AM – Văn phòng tối om, Minh ôm đầu vã mồ hôi nhìn màn hình Excel.",
+        "dialogue": "Minh: \"Tổng Tài sản: 50.000.000.001đ. Tổng Nguồn vốn: 50.000.000.000đ. Lệch đúng 1 đồng... Nó trốn ở đâu được chứ?!\""
+      },
+      {
+        "panel_number": 2,
+        "image": "assets/tap_1/panel_2.webp",
+        "scene": "02:15 AM – Minh như xác sống chỉ vào laptop. Chị Lan cầm cốc trà đi ngang đầy điềm tĩnh.",
+        "dialogue": "Minh: \"Chị Lan ơi! Em dò lại 3.000 dòng sổ cái rồi! Hay tại phần mềm bị lỗi?!\" — Chị Lan: \"Bình tĩnh nào cậu bé. Kế toán không có khái niệm 'gần đúng'.\""
+      },
+      {
+        "panel_number": 3,
+        "image": "assets/tap_1/panel_3.webp",
+        "scene": "Cận cảnh chị Lan chỉ một ngón tay vào dòng 412 trên màn hình Excel, Minh trợn tròn mắt.",
+        "dialogue": "Chị Lan: \"Nhìn dòng 412. Lãi tiền gửi tháng 12 là 1.250,6đ. Em gõ tay làm tròn lên 1.251, còn sổ phụ ngân hàng cắt lẻ còn 1.250.\" (TING!)"
+      },
+      {
+        "panel_number": 4,
+        "image": "assets/tap_1/panel_4.webp",
+        "scene": "Màn hình báo CHÊNH LỆCH: 0. Minh khóc ròng bái lạy, chị Lan chỉ sang chồng hồ sơ mới.",
+        "dialogue": "Minh: \"CÂN RỒI! 0 ĐỒNG! Chị đúng là vị thần của Bảng cân đối!\" — Chị Lan: \"Tốt. Giờ làm tiếp Thuyết minh BCTC đi, 6h sáng họp đấy.\""
+      }
+    ],
+    "quiz": {
+      "question": "Trong thực tế, khi Bảng cân đối kế toán bị lệch đúng 1 đồng (hoặc vài đồng lẻ) dù đã hạch toán đủ Nợ - Có, nguyên nhân phổ biến nhất là gì?",
+      "options": [
+        "A. Do phần mềm kế toán bị lỗi thuật toán cộng.",
+        "B. Do sai khác làm tròn số thập phân (Rounding difference) giữa nhập liệu thủ công và công thức tự động.",
+        "C. Do kế toán quên chạy bút toán kết chuyển cuối kỳ."
+      ],
+      "answer_index": 1,
+      "explanation": "Chính xác! Sai khác làm tròn (Rounding difference) thường xảy ra khi tổng hợp các bút toán có số lẻ thập phân (tính lãi ngân hàng, thuế GTGT, phân bổ CCDC, tỷ giá) rồi làm tròn từng dòng thay vì làm tròn trên số tổng."
+    }
+  }
+]
