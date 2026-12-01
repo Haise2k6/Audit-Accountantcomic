@@ -7,27 +7,71 @@
     "panels": [
       {
         "panel_number": 1,
-        "image": "assets/tap_1/panel_1.webp",
-        "scene": "01:45 AM – Văn phòng tối om, Minh ôm đầu vã mồ hôi nhìn màn hình Excel.",
-        "dialogue": "Minh: \"Tổng Tài sản: 50.000.000.001đ. Tổng Nguồn vốn: 50.000.000.000đ. Lệch đúng 1 đồng... Nó trốn ở đâu được chứ?!\""
+        "image": "assets/tap_1/panel_1",
+        "prompt": "Modern Korean webtoon style, clean line art, flat cel-shaded colors, dark office at midnight lit by a glowing laptop screen, no text, no speech bubbles. A 23yo Vietnamese male junior auditor with messy dark hair, round glasses, dark circles under eyes, wrinkled white shirt with rolled-up sleeves, loosened blue tie, sitting at a cluttered desk surrounded by empty coffee cups and accounting papers, clutching his head in despair while staring at an Excel spreadsheet.",
+        "bubbles": [
+          {
+            "speaker": "Dẫn truyện",
+            "text": "01:45 AM – Cao điểm mùa kiểm toán...",
+            "position": "top-banner"
+          },
+          {
+            "speaker": "Minh",
+            "text": "Tổng Tài sản: 50.000.000.001đ. Nguồn vốn: 50.000.000.000đ. Lệch đúng 1 đồng... Trốn ở đâu được chứ?!",
+            "position": "bottom-left"
+          }
+        ]
       },
       {
         "panel_number": 2,
-        "image": "assets/tap_1/panel_2.webp",
-        "scene": "02:15 AM – Minh như xác sống chỉ vào laptop. Chị Lan cầm cốc trà đi ngang đầy điềm tĩnh.",
-        "dialogue": "Minh: \"Chị Lan ơi! Em dò lại 3.000 dòng sổ cái rồi! Hay tại phần mềm bị lỗi?!\" — Chị Lan: \"Bình tĩnh nào cậu bé. Kế toán không có khái niệm 'gần đúng'.\""
+        "image": "assets/tap_1/panel_2",
+        "prompt": "Modern Korean webtoon style, clean line art, flat cel-shaded colors, dark office at midnight, no text, no speech bubbles. Two characters: a 23yo Vietnamese male junior auditor with messy hair and round glasses looking like an exhausted zombie pointing frantically at his laptop; standing calmly beside him is a 32yo Vietnamese female chief accountant with neat low bun hair, cat-eye glasses, beige blazer over black turtleneck, holding a warm ceramic mug with a calm expression.",
+        "bubbles": [
+          {
+            "speaker": "Minh",
+            "text": "Chị Lan ơi! Em dò lại 3.000 dòng sổ cái rồi! Hay phần mềm bị lỗi?!",
+            "position": "top-left"
+          },
+          {
+            "speaker": "Chị Lan",
+            "text": "Bình tĩnh nào cậu bé. Kế toán không có khái niệm 'gần đúng'.",
+            "position": "bottom-right"
+          }
+        ]
       },
       {
         "panel_number": 3,
-        "image": "assets/tap_1/panel_3.webp",
-        "scene": "Cận cảnh chị Lan chỉ một ngón tay vào dòng 412 trên màn hình Excel, Minh trợn tròn mắt.",
-        "dialogue": "Chị Lan: \"Nhìn dòng 412. Lãi tiền gửi tháng 12 là 1.250,6đ. Em gõ tay làm tròn lên 1.251, còn sổ phụ ngân hàng cắt lẻ còn 1.250.\" (TING!)"
+        "image": "assets/tap_1/panel_3",
+        "prompt": "Modern Korean webtoon style, dramatic close-up shot, clean line art, flat cel-shaded colors, monitor glow illuminating faces, no text, no speech bubbles. A 32yo Vietnamese female chief accountant with neat low bun hair, cat-eye glasses, beige blazer leans over a desk pointing one finger at a laptop screen with a knowing smirk. Next to her, a 23yo Vietnamese male junior auditor with round glasses has wide shocked eyes and jaw dropped.",
+        "bubbles": [
+          {
+            "speaker": "Chị Lan",
+            "text": "Nhìn dòng 412. Lãi tiền gửi là 1.250,6đ. Em gõ tay làm tròn lên 1.251, còn sổ phụ ngân hàng cắt lẻ còn 1.250.",
+            "position": "top-right"
+          },
+          {
+            "speaker": "Minh",
+            "text": "TING! Trời ơi, 0,6 đồng của em!!",
+            "position": "bottom-left"
+          }
+        ]
       },
       {
         "panel_number": 4,
-        "image": "assets/tap_1/panel_4.webp",
-        "scene": "Màn hình báo CHÊNH LỆCH: 0. Minh khóc ròng bái lạy, chị Lan chỉ sang chồng hồ sơ mới.",
-        "dialogue": "Minh: \"CÂN RỒI! 0 ĐỒNG! Chị đúng là vị thần của Bảng cân đối!\" — Chị Lan: \"Tốt. Giờ làm tiếp Thuyết minh BCTC đi, 6h sáng họp đấy.\""
+        "image": "assets/tap_1/panel_4",
+        "prompt": "Modern Korean webtoon style, comedic anime reaction, clean line art, flat cel-shaded colors, dark office with faint dawn light through window blinds, no text, no speech bubbles. A 23yo Vietnamese male junior auditor with round glasses crying comical tears of joy with hands pressed together bowing dramatically toward his laptop. Beside him, a 32yo Vietnamese female chief accountant in beige blazer sips tea casually while pointing at a tall stack of thick financial folders.",
+        "bubbles": [
+          {
+            "speaker": "Minh",
+            "text": "CÂN RỒI! 0 ĐỒNG! Chị đúng là vị thần của Bảng cân đối!",
+            "position": "top-left"
+          },
+          {
+            "speaker": "Chị Lan",
+            "text": "Tốt. Giờ làm tiếp Thuyết minh BCTC đi, 6h sáng họp với sếp đấy.",
+            "position": "bottom-right"
+          }
+        ]
       }
     ],
     "quiz": {
