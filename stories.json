@@ -8,7 +8,7 @@
       {
         "panel_number": 1,
         "image": "assets/tap_1/panel_1",
-        "prompt": "Modern Korean webtoon style, clean line art, flat cel-shaded colors, dark office at midnight lit by a glowing laptop screen, no text, no speech bubbles. A 23yo Vietnamese male junior auditor with messy dark hair, round glasses, dark circles under eyes, wrinkled white shirt with rolled-up sleeves, loosened blue tie, sitting at a cluttered desk surrounded by empty coffee cups and accounting papers, clutching his head in despair while staring at an Excel spreadsheet.",
+        "prompt": "Modern Korean webtoon style, dark office at midnight, Minh clutching head at Excel.",
         "bubbles": [
           {
             "speaker": "Dẫn truyện",
@@ -25,7 +25,7 @@
       {
         "panel_number": 2,
         "image": "assets/tap_1/panel_2",
-        "prompt": "Modern Korean webtoon style, clean line art, flat cel-shaded colors, dark office at midnight, no text, no speech bubbles. Two characters: a 23yo Vietnamese male junior auditor with messy hair and round glasses looking like an exhausted zombie pointing frantically at his laptop; standing calmly beside him is a 32yo Vietnamese female chief accountant with neat low bun hair, cat-eye glasses, beige blazer over black turtleneck, holding a warm ceramic mug with a calm expression.",
+        "prompt": "Modern Korean webtoon style, Minh zombie pointing at laptop, Lan holding mug calmly.",
         "bubbles": [
           {
             "speaker": "Minh",
@@ -42,7 +42,7 @@
       {
         "panel_number": 3,
         "image": "assets/tap_1/panel_3",
-        "prompt": "Modern Korean webtoon style, dramatic close-up shot, clean line art, flat cel-shaded colors, monitor glow illuminating faces, no text, no speech bubbles. A 32yo Vietnamese female chief accountant with neat low bun hair, cat-eye glasses, beige blazer leans over a desk pointing one finger at a laptop screen with a knowing smirk. Next to her, a 23yo Vietnamese male junior auditor with round glasses has wide shocked eyes and jaw dropped.",
+        "prompt": "Modern Korean webtoon style, close up Lan pointing at laptop screen, Minh shocked.",
         "bubbles": [
           {
             "speaker": "Chị Lan",
@@ -59,7 +59,7 @@
       {
         "panel_number": 4,
         "image": "assets/tap_1/panel_4",
-        "prompt": "Modern Korean webtoon style, comedic anime reaction, clean line art, flat cel-shaded colors, dark office with faint dawn light through window blinds, no text, no speech bubbles. A 23yo Vietnamese male junior auditor with round glasses crying comical tears of joy with hands pressed together bowing dramatically toward his laptop. Beside him, a 32yo Vietnamese female chief accountant in beige blazer sips tea casually while pointing at a tall stack of thick financial folders.",
+        "prompt": "Modern Korean webtoon style, Minh crying tears of joy bowing to laptop, Lan pointing at folders.",
         "bubbles": [
           {
             "speaker": "Minh",
@@ -83,6 +83,155 @@
       ],
       "answer_index": 1,
       "explanation": "Chính xác! Sai khác làm tròn (Rounding difference) thường xảy ra khi tổng hợp các bút toán có số lẻ thập phân (tính lãi ngân hàng, thuế GTGT, phân bổ CCDC, tỷ giá) rồi làm tròn từng dòng thay vì làm tròn trên số tổng."
+    }
+  },
+  {
+    "id": "tap_2",
+    "title": "Tập 2: Chuyến đi kiểm kê kho đông lạnh -20°C ngày 31/12",
+    "series": "Nhật ký Mùa Bận",
+    "author": "Kế Kiểm Studio AI",
+    "panels": [
+      {
+        "panel_number": 1,
+        "image": "assets/tap_2/panel_1",
+        "prompt": "Modern Korean webtoon style, Minh walking gloomily on New Year Eve street with clipboard.",
+        "bubbles": [
+          {
+            "speaker": "Dẫn truyện",
+            "text": "17:00 Chiều 31/12 – Khi cả thành phố chuẩn bị đếm ngược đón năm mới...",
+            "position": "top-banner"
+          },
+          {
+            "speaker": "Minh",
+            "text": "Người ta đi đếm ngược pháo hoa, còn mình đi đếm ngược... hàng tồn kho.",
+            "position": "bottom-left"
+          }
+        ]
+      },
+      {
+        "panel_number": 2,
+        "image": "assets/tap_2/panel_2",
+        "prompt": "Modern Korean webtoon style, Minh shivering in thin white shirt in front of -20C freezer door.",
+        "bubbles": [
+          {
+            "speaker": "Minh",
+            "text": "Kho đông lạnh -20°C?! Sao không ai dặn em mang áo phao thế này... Răng đánh bò cạp luôn rồi!",
+            "position": "bottom-left"
+          }
+        ]
+      },
+      {
+        "panel_number": 3,
+        "image": "assets/tap_2/panel_3",
+        "prompt": "Modern Korean webtoon style, Lan in beige puffer coat handing winter parka to shivering Minh.",
+        "bubbles": [
+          {
+            "speaker": "Chị Lan",
+            "text": "Mặc vào đi cậu bé. Đi kiểm kê kho lạnh mà mặc sơ mi mỏng như đi hẹn hò vậy?",
+            "position": "top-right"
+          },
+          {
+            "speaker": "Minh",
+            "text": "Chị Lan! Cứu tinh đời em!!",
+            "position": "bottom-left"
+          }
+        ]
+      },
+      {
+        "panel_number": 4,
+        "image": "assets/tap_2/panel_4",
+        "prompt": "Modern Korean webtoon style, Minh in bulky parka counting frozen boxes with frosted glasses.",
+        "bubbles": [
+          {
+            "speaker": "Dẫn truyện",
+            "text": "30 phút sau, bên trong hầm đông lạnh...",
+            "position": "top-banner"
+          },
+          {
+            "speaker": "Minh",
+            "text": "Đủ 1.000 thùng tôm xuất khẩu! Khớp sổ sách 100% rồi chị ơi, mình về thôi!",
+            "position": "bottom-left"
+          }
+        ]
+      },
+      {
+        "panel_number": 5,
+        "image": "assets/tap_2/panel_5",
+        "prompt": "Modern Korean webtoon style, Lan inspecting dusty frost box label in corner, Minh surprised.",
+        "bubbles": [
+          {
+            "speaker": "Chị Lan",
+            "text": "Khoan đã. Nhìn 200 thùng ở góc trong cùng này đi. Tuyết đóng dày cộp, hạn sử dụng đã hết từ... 6 tháng trước.",
+            "position": "top-right"
+          },
+          {
+            "speaker": "Minh",
+            "text": "Hả?! Hàng hết date nhưng vẫn nằm chung lô hàng loại 1 sao?!",
+            "position": "bottom-left"
+          }
+        ]
+      },
+      {
+        "panel_number": 6,
+        "image": "assets/tap_2/panel_6",
+        "prompt": "Modern Korean webtoon style, nervous warehouse keeper sweating, Lan crossing arms sternly.",
+        "bubbles": [
+          {
+            "speaker": "Thủ kho",
+            "text": "Dạ... tại cuối năm bận quá tụi em chưa kịp phân loại hàng hỏng...",
+            "position": "top-left"
+          },
+          {
+            "speaker": "Chị Lan",
+            "text": "Hàng hư hỏng, hết hạn phải tách riêng để trích lập dự phòng giảm giá (TK 2294). Không thể ghi nhận nguyên giá trên BCTC được!",
+            "position": "bottom-right"
+          }
+        ]
+      },
+      {
+        "panel_number": 7,
+        "image": "assets/tap_2/panel_7",
+        "prompt": "Modern Korean webtoon style, Minh wrapped in blanket drinking tea admiring Lan.",
+        "bubbles": [
+          {
+            "speaker": "Minh",
+            "text": "Đỉnh thật sự! Suýt nữa em ký biên bản xác nhận đủ số lượng mà bỏ sót chất lượng hàng rồi!",
+            "position": "top-left"
+          },
+          {
+            "speaker": "Chị Lan",
+            "text": "Kiểm kê không chỉ là đếm cho đủ cái xác, mà phải nhìn ra giá trị thực của tài sản.",
+            "position": "bottom-right"
+          }
+        ]
+      },
+      {
+        "panel_number": 8,
+        "image": "assets/tap_2/panel_8",
+        "prompt": "Modern Korean webtoon style, Lan pointing at waiting taxi at night, Minh soul leaving body.",
+        "bubbles": [
+          {
+            "speaker": "Chị Lan",
+            "text": "21:00 rồi. Lên xe về trụ sở kiểm kê quỹ tiền mặt chốt sổ năm nay nữa là vừa kịp giao thừa nhé!",
+            "position": "top-right"
+          },
+          {
+            "speaker": "Minh",
+            "text": "Thôi xong... Tết này em đón giao thừa cùng két sắt công ty rồi...",
+            "position": "bottom-left"
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "question": "Khi đi chứng kiến kiểm kê hàng tồn kho cuối năm và phát hiện một lô hàng đã hết hạn sử dụng hoặc hư hỏng không thể bán được, kế toán/kiểm toán cần xử lý như thế nào?",
+      "options": [
+        "A. Vẫn giữ nguyên giá gốc trên Bảng cân đối kế toán vì số lượng thực tế vẫn đủ.",
+        "B. Lập biên bản ghi nhận tình trạng hư hỏng/hết hạn và trích lập Dự phòng giảm giá hàng tồn kho (TK 2294) hoặc xử lý thanh lý/hủy bỏ theo quy định.",
+        "C. Tự ý điều chỉnh giảm trực tiếp vào doanh thu bán hàng trong kỳ."
+      ],
+      "answer_index": 1,
+      "explanation": "Chuẩn xác! Theo chuẩn mực kế toán (VAS 02), hàng tồn kho phải được ghi nhận theo giá thấp hơn giữa giá gốc và giá trị thuần có thể thực hiện được. Hàng hết hạn/hư hỏng phải tách riêng trên biên bản kiểm kê để trích lập dự phòng (TK 2294) hoặc xử lý tổn thất."
     }
   }
 ]
