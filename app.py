@@ -14,33 +14,32 @@ st.set_page_config(
     layout="wide",
 )
 
-# ================= CSS TÙY CHỈNH GIAO DIỆN GIỐNG WEBTOON =================
+# ================= CSS TÙY CHỈNH GIAO DIỆN =================
 st.markdown(
     """
     <style>
-    /* Ẩn thanh header mặc định của Streamlit và thu gọn lề trên */
     header[data-testid="stHeader"] { display: none; }
     .block-container {
         padding-top: 1rem !important;
         padding-bottom: 3rem !important;
-        max-width: 1280px !important;
+        max-width: 1200px !important;
     }
 
-    /* Thanh Navbar giống WEBTOON */
+    /* Thanh Navbar */
     .wt-navbar {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 10px 0 18px 0;
+        padding: 10px 0 16px 0;
         border-bottom: 1px solid #e5e7eb;
-        margin-bottom: 24px;
+        margin-bottom: 22px;
         flex-wrap: wrap;
         gap: 12px;
     }
     .wt-nav-left {
         display: flex;
         align-items: center;
-        gap: 26px;
+        gap: 24px;
         flex-wrap: wrap;
     }
     .wt-logo {
@@ -49,7 +48,7 @@ st.markdown(
         font-weight: 900;
         font-size: 16px;
         line-height: 1.05;
-        padding: 10px 10px;
+        padding: 10px;
         border-radius: 6px;
         transform: rotate(-4deg);
         letter-spacing: 0.5px;
@@ -58,43 +57,24 @@ st.markdown(
     }
     .wt-menu-item {
         font-weight: 800;
-        font-size: 15px;
+        font-size: 14.5px;
         color: #111827;
-        letter-spacing: 0.3px;
-        cursor: pointer;
-    }
-    .wt-menu-item:hover {
-        color: #00DC64;
     }
     .wt-nav-right {
         display: flex;
         align-items: center;
-        gap: 14px;
-    }
-    .wt-sub-link {
-        font-weight: 700;
-        font-size: 13px;
-        color: #374151;
+        gap: 12px;
     }
     .wt-btn-dark {
         background-color: #111827;
         color: #FFFFFF;
         font-weight: 700;
         font-size: 13px;
-        padding: 7px 16px;
-        border-radius: 999px;
-    }
-    .wt-btn-light {
-        background-color: #FFFFFF;
-        color: #111827;
-        border: 1px solid #d1d5db;
-        font-weight: 600;
-        font-size: 13px;
         padding: 6px 15px;
         border-radius: 999px;
     }
 
-    /* Tiêu đề chuyên mục */
+    /* Thẻ truyện 5 cột trang chủ */
     .wt-section-header {
         display: flex;
         justify-content: space-between;
@@ -107,23 +87,13 @@ st.markdown(
         color: #111827;
         margin: 0;
     }
-    .wt-view-all {
-        font-size: 14px;
-        color: #6b7280;
-        font-weight: 600;
-    }
-
-    /* Thẻ truyện tranh 5 cột */
-    .wt-card {
-        margin-bottom: 8px;
-    }
     .wt-cover-wrap {
         position: relative;
         width: 100%;
         aspect-ratio: 3 / 3.8;
         border-radius: 8px;
         overflow: hidden;
-        box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
         background-color: #1f2937;
     }
     .wt-cover-img {
@@ -141,31 +111,25 @@ st.markdown(
         position: absolute;
         bottom: -6px;
         left: 10px;
-        font-size: 52px;
+        font-size: 50px;
         font-weight: 900;
         color: #FFFFFF;
         line-height: 1;
         text-shadow: 0 2px 8px rgba(0,0,0,0.55);
         font-family: 'Arial Black', sans-serif;
     }
-    .wt-meta-row {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        margin-top: 6px;
-        padding-left: 4px;
-    }
     .wt-rank-up {
         color: #00B853;
         font-weight: 800;
         font-size: 12px;
+        display: inline-block;
+        margin-top: 6px;
     }
     .wt-card-title {
         font-size: 15px;
         font-weight: 700;
         color: #111827;
         margin: 2px 0 0 0;
-        line-height: 1.3;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -174,6 +138,109 @@ st.markdown(
         font-size: 12.5px;
         color: #6b7280;
         margin: 2px 0 8px 0;
+    }
+
+    /* ================= TRANG CHI TIẾT TRUYỆN (GIỐNG MẪU) ================= */
+    .detail-cover-box {
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        aspect-ratio: 3 / 4;
+        background: #111827;
+    }
+    .detail-cover-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+    .detail-title {
+        font-size: 26px;
+        font-weight: 800;
+        color: #111827;
+        margin: 0 0 14px 0;
+    }
+    .meta-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 14px;
+        font-size: 14.5px;
+    }
+    .meta-table td {
+        padding: 5px 4px;
+        vertical-align: middle;
+    }
+    .meta-label {
+        color: #4b5563;
+        width: 170px;
+        font-weight: 500;
+    }
+    .meta-value {
+        color: #111827;
+        font-weight: 600;
+    }
+    .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+    .genre-tag {
+        border: 1px solid #f59e0b;
+        color: #d97706;
+        background-color: #fffbeb;
+        padding: 3px 12px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    /* Tô màu 3 nút Đọc từ đầu (Xanh lá), Theo dõi (Hồng), Thích (Tím) */
+    div[data-testid="stElementContainer"]:has(.btn-read-start) + div[data-testid="stElementContainer"] button {
+        background-color: #84cc16 !important;
+        color: #ffffff !important;
+        border: none !important;
+        font-weight: 700 !important;
+        border-radius: 6px !important;
+    }
+    div[data-testid="stElementContainer"]:has(.btn-read-start) + div[data-testid="stElementContainer"] button:hover {
+        background-color: #65a30d !important;
+    }
+    div[data-testid="stElementContainer"]:has(.btn-follow) + div[data-testid="stElementContainer"] button {
+        background-color: #f43f5e !important;
+        color: #ffffff !important;
+        border: none !important;
+        font-weight: 700 !important;
+        border-radius: 6px !important;
+    }
+    div[data-testid="stElementContainer"]:has(.btn-follow) + div[data-testid="stElementContainer"] button:hover {
+        background-color: #e11d48 !important;
+    }
+    div[data-testid="stElementContainer"]:has(.btn-like) + div[data-testid="stElementContainer"] button {
+        background-color: #a855f7 !important;
+        color: #ffffff !important;
+        border: none !important;
+        font-weight: 700 !important;
+        border-radius: 6px !important;
+    }
+    div[data-testid="stElementContainer"]:has(.btn-like) + div[data-testid="stElementContainer"] button:hover {
+        background-color: #9333ea !important;
+    }
+
+    .detail-subhead {
+        font-size: 17px;
+        font-weight: 800;
+        color: #111827;
+        margin: 18px 0 8px 0;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .synopsis-text {
+        font-size: 14.5px;
+        line-height: 1.65;
+        color: #374151;
+        margin-bottom: 10px;
     }
 
     /* Viền khung tranh ở trang đọc */
@@ -200,7 +267,7 @@ def load_stories(filepath: str = "stories.json"):
 
 def find_local_image(base_path: str) -> str | None:
     target_name = os.path.basename(base_path).lower()
-    search_dirs = [os.path.dirname(base_path), "assets", "assets/tap_1"]
+    search_dirs = [os.path.dirname(base_path), "assets", "assets/tap_1", "assets/tap_2"]
     valid_exts = (".webp", ".png", ".jpg", ".jpeg", ".jfif")
 
     for folder in search_dirs:
@@ -219,28 +286,6 @@ def image_to_base64(img_path: str) -> str:
     if ext == "jpg":
         ext = "jpeg"
     return f"data:image/{ext};base64,{data}"
-
-
-def make_placeholder_cover(title: str, subtitle: str, bg_hex: str) -> str:
-    """Tạo ảnh bìa dọc mẫu cho các series sắp ra mắt để đủ lưới 5 cột."""
-    img = Image.new("RGB", (450, 570), color=bg_hex)
-    draw = ImageDraw.Draw(img)
-    # Vẽ họa tiết trang trí nhẹ ở nền
-    draw.rectangle([24, 24, 426, 546], outline="#FFFFFF", width=2)
-    font_big = get_comic_font(34)
-    font_small = get_comic_font(20)
-
-    lines = textwrap.wrap(title, width=16)
-    y = 180
-    for line in lines:
-        draw.text((48, y), line, fill="#FFFFFF", font=font_big)
-        y += 44
-    draw.text((48, y + 16), subtitle, fill="#D1FAE5", font=font_small)
-
-    buf = io.BytesIO()
-    img.save(buf, format="PNG")
-    b64 = base64.b64encode(buf.getvalue()).decode("utf-8")
-    return f"data:image/png;base64,{b64}"
 
 
 @st.cache_resource
@@ -263,6 +308,26 @@ def get_comic_font(size: int = 22):
         if os.path.exists(sys_font):
             return ImageFont.truetype(sys_font, max(14, size - 2))
     return ImageFont.load_default()
+
+
+def make_placeholder_cover(title: str, subtitle: str, bg_hex: str) -> str:
+    img = Image.new("RGB", (450, 570), color=bg_hex)
+    draw = ImageDraw.Draw(img)
+    draw.rectangle([24, 24, 426, 546], outline="#FFFFFF", width=2)
+    font_big = get_comic_font(34)
+    font_small = get_comic_font(20)
+
+    lines = textwrap.wrap(title, width=16)
+    y = 180
+    for line in lines:
+        draw.text((48, y), line, fill="#FFFFFF", font=font_big)
+        y += 44
+    draw.text((48, y + 16), subtitle, fill="#D1FAE5", font=font_small)
+
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    b64 = base64.b64encode(buf.getvalue()).decode("utf-8")
+    return f"data:image/png;base64,{b64}"
 
 
 @st.cache_data(show_spinner=False)
@@ -352,7 +417,14 @@ def draw_speech_bubbles(img: Image.Image, bubbles: list) -> Image.Image:
     return img.convert("RGB")
 
 
-# ================= GIAO DIỆN THANH ĐIỀU HƯỚNG (NAVBAR) =================
+def get_series_cover_src() -> str:
+    cover_path = find_local_image("assets/tap_1/cover") or find_local_image("assets/tap_1/panel_1")
+    if cover_path:
+        return image_to_base64(cover_path)
+    return make_placeholder_cover("NHẬT KÝ MÙA BẬN", "Webtoon Kế - Kiểm", "#1E3A8A")
+
+
+# ================= THANH ĐIỀU HƯỚNG =================
 def render_navbar():
     st.markdown(
         """
@@ -365,11 +437,7 @@ def render_navbar():
                 <span class="wt-menu-item">GÓC SÁNG TÁC</span>
             </div>
             <div class="wt-nav-right">
-                <span class="wt-sub-link">AUDIT SHOP</span>
-                <span class="wt-sub-link">CREATORS</span>
-                <span class="wt-btn-dark">DASHBOARD</span>
-                <span class="wt-btn-light">Log In</span>
-                <span style="font-size:18px; cursor:pointer;">🔍</span>
+                <span class="wt-btn-dark">KẾ KIỂM STUDIO</span>
             </div>
         </div>
         """,
@@ -377,56 +445,39 @@ def render_navbar():
     )
 
 
-# ================= TRANG CHỦ GIỐNG WEBTOON =================
+# ================= 1. TRANG CHỦ =================
 def render_home_page(stories: list):
     if "filter_tab" not in st.session_state:
         st.session_state.filter_tab = "Trending"
 
-    # Tiêu đề mục Trending & Popular Series
     st.markdown(
         """
         <div class="wt-section-header">
             <h2 class="wt-section-title">Trending & Popular Series</h2>
-            <span class="wt-view-all">View all &gt;</span>
+            <span style="font-size:14px; color:#6b7280; font-weight:600;">View all &gt;</span>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    # Hai nút lọc dạng viên thuốc (Trending / Popular)
     col_t1, col_t2, _ = st.columns([1.2, 1.2, 8])
     with col_t1:
-        if st.button(
-            "Trending",
-            type="primary" if st.session_state.filter_tab == "Trending" else "secondary",
-            use_container_width=True,
-        ):
+        if st.button("Trending", type="primary" if st.session_state.filter_tab == "Trending" else "secondary", use_container_width=True):
             st.session_state.filter_tab = "Trending"
             st.rerun()
     with col_t2:
-        if st.button(
-            "Popular",
-            type="primary" if st.session_state.filter_tab == "Popular" else "secondary",
-            use_container_width=True,
-        ):
+        if st.button("Popular", type="primary" if st.session_state.filter_tab == "Popular" else "secondary", use_container_width=True):
             st.session_state.filter_tab = "Popular"
             st.rerun()
 
     st.write("")
-
-    # Tự động lấy ảnh panel_1 làm ảnh bìa cho bộ truyện đầu tiên nếu chưa có cover riêng
-    cover_1_path = find_local_image("assets/tap_1/cover") or find_local_image("assets/tap_1/panel_1")
-    cover_1_src = (
-        image_to_base64(cover_1_path)
-        if cover_1_path
-        else make_placeholder_cover("NHẬT KÝ MÙA BẬN", "Tập 1 đã lên sóng", "#1E3A8A")
-    )
+    cover_1_src = get_series_cover_src()
 
     series_catalog = [
         {
-            "id": "tap_1",
+            "id": "nhat_ky_mua_ban",
             "title": "Nhật Ký Mùa Bận",
-            "genre": "Hài công sở",
+            "genre": f"Hài công sở • {len(stories)} Chương",
             "rank_delta": "▲ 8",
             "cover": cover_1_src,
             "available": True,
@@ -465,26 +516,21 @@ def render_home_page(stories: list):
         },
     ]
 
-    # Đảo thứ tự nhẹ khi người dùng bấm tab Popular để tạo hiệu ứng tương tác thật
     if st.session_state.filter_tab == "Popular":
         series_catalog = [series_catalog[0], series_catalog[2], series_catalog[1], series_catalog[4], series_catalog[3]]
 
-    # Hiển thị lưới 5 cột y hệt WEBTOON
     cols = st.columns(5, gap="medium")
     for idx, item in enumerate(series_catalog):
-        rank_number = idx + 1
         with cols[idx]:
             st.markdown(
                 f"""
-                <div class="wt-card">
+                <div>
                     <div class="wt-cover-wrap">
                         <img src="{item['cover']}" class="wt-cover-img" />
                         <div class="wt-cover-gradient"></div>
-                        <div class="wt-rank-num">{rank_number}</div>
+                        <div class="wt-rank-num">{idx + 1}</div>
                     </div>
-                    <div class="wt-meta-row">
-                        <span class="wt-rank-up">{item['rank_delta']}</span>
-                    </div>
+                    <span class="wt-rank-up">{item['rank_delta']}</span>
                     <p class="wt-card-title" title="{item['title']}">{item['title']}</p>
                     <p class="wt-card-genre">{item['genre']}</p>
                 </div>
@@ -492,39 +538,272 @@ def render_home_page(stories: list):
                 unsafe_allow_html=True,
             )
             if item["available"]:
-                if st.button("📖 Đọc ngay", key=f"read_{item['id']}", use_container_width=True):
-                    st.session_state.view = "reader"
+                if st.button("📖 Xem chi tiết", key=f"open_{item['id']}", use_container_width=True):
+                    st.session_state.view = "detail"
                     st.rerun()
             else:
                 st.button("🔒 Sắp ra mắt", key=f"soon_{item['id']}", disabled=True, use_container_width=True)
 
-    st.divider()
-    st.markdown('<h3 class="wt-section-title" style="font-size:19px;">Now on AUDIT TOON</h3>', unsafe_allow_html=True)
-    st.caption("Cập nhật tập mới mỗi tối thứ 6 hàng tuần • Dành riêng cho cộng đồng Kế toán – Kiểm toán Việt Nam.")
 
+# ================= 2. TRANG CHI TIẾT TRUYỆN (GIỚI THIỆU & DANH SÁCH CHƯƠNG) =================
+def render_detail_page(stories: list):
+    # Khởi tạo các chỉ số tương tác
+    if "series_likes" not in st.session_state:
+        st.session_state.series_likes = 248
+    if "series_liked" not in st.session_state:
+        st.session_state.series_liked = False
+    if "series_follows" not in st.session_state:
+        st.session_state.series_follows = 1420
+    if "series_followed" not in st.session_state:
+        st.session_state.series_followed = False
+    if "series_views" not in st.session_state:
+        st.session_state.series_views = 18540
+    if "expand_synopsis" not in st.session_state:
+        st.session_state.expand_synopsis = True
+    if "comments" not in st.session_state:
+        st.session_state.comments = [
+            {"user": "Junior Auditor Mất Ngủ", "time": "2 giờ trước", "text": "Chương 1 lệch 1 đồng lúc 2h sáng chạm đúng nỗi đau nghề nghiệp luôn á trời 😂"},
+            {"user": "Kế Toán Tổng Hợp 99", "time": "1 ngày trước", "text": "Chị Lan ngầu đét! Đúng chuẩn Kế toán trưởng nhà người ta, liếc phát ra ngay dòng sai."},
+            {"user": "Sinh Viên Kiểm Toán K64", "time": "3 ngày trước", "text": "Đọc truyện giải trí mà cuối chương còn có trắc nghiệm ôn chuẩn mực VAS nữa, quá cuốn!"},
+        ]
 
-# ================= TRANG ĐỌC TRUYỆN CHI TIẾT =================
-def render_reader_page(stories: list):
-    col_back, col_title = st.columns([1.5, 6])
+    # Nút quay lại Trang chủ
+    col_back, _ = st.columns([1.6, 8])
     with col_back:
-        if st.button("← Trang chủ", use_container_width=True):
+        if st.button("← Quay lại Trang chủ", use_container_width=True):
             st.session_state.view = "home"
             st.rerun()
 
+    st.write("")
+    cover_src = get_series_cover_src()
+
+    # Khối trên: Ảnh bìa bên trái + Thông số & 3 nút hành động bên phải
+    col_left, col_right = st.columns([1.05, 2.45], gap="large")
+
+    with col_left:
+        st.markdown(
+            f"""
+            <div class="detail-cover-box">
+                <img src="{cover_src}" alt="Nhật Ký Mùa Bận" />
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    with col_right:
+        st.markdown('<h1 class="detail-title">Nhật Ký Mùa Bận (Audit Season Diaries)</h1>', unsafe_allow_html=True)
+
+        st.markdown(
+            f"""
+            <table class="meta-table">
+                <tr>
+                    <td class="meta-label">📅 Ngày tạo</td>
+                    <td class="meta-value">28/11/2026</td>
+                </tr>
+                <tr>
+                    <td class="meta-label">👥 Nhóm sáng tác</td>
+                    <td class="meta-value">Kế Kiểm Studio AI</td>
+                </tr>
+                <tr>
+                    <td class="meta-label">📑 Tổng số chap</td>
+                    <td class="meta-value">{len(stories)} Chương</td>
+                </tr>
+                <tr>
+                    <td class="meta-label">📡 Tình trạng</td>
+                    <td class="meta-value" style="color:#059669;">Đang ra (Cập nhật hàng tuần)</td>
+                </tr>
+                <tr>
+                    <td class="meta-label">👤 Độ tuổi</td>
+                    <td class="meta-value">Mọi lứa tuổi (Đặc biệt dân Kế - Kiểm)</td>
+                </tr>
+                <tr>
+                    <td class="meta-label">👍 Lượt thích</td>
+                    <td class="meta-value">{st.session_state.series_likes:,}</td>
+                </tr>
+                <tr>
+                    <td class="meta-label">❤️ Lượt theo dõi</td>
+                    <td class="meta-value">{st.session_state.series_follows:,}</td>
+                </tr>
+                <tr>
+                    <td class="meta-label">👁️ Lượt xem</td>
+                    <td class="meta-value">{st.session_state.series_views:,}</td>
+                </tr>
+            </table>
+
+            <div class="tag-row">
+                <span class="genre-tag">Hài công sở</span>
+                <span class="genre-tag">Kế toán - Kiểm toán</span>
+                <span class="genre-tag">Đời thường</span>
+                <span class="genre-tag">Webtoon AI</span>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        # Bộ 3 nút: Đọc từ đầu (Xanh lá) | Theo dõi (Hồng) | Thích (Tím)
+        b1, b2, b3, _ = st.columns([1.4, 1.4, 1.3, 1.5])
+        with b1:
+            st.markdown('<div class="btn-read-start"></div>', unsafe_allow_html=True)
+            if st.button("📖 Đọc từ đầu", use_container_width=True):
+                st.session_state.selected_ep_idx = 0
+                st.session_state.series_views += 1
+                st.session_state.view = "reader"
+                st.rerun()
+
+        with b2:
+            st.markdown('<div class="btn-follow"></div>', unsafe_allow_html=True)
+            follow_label = "💔 Đang theo dõi" if st.session_state.series_followed else "❤️ Theo dõi"
+            if st.button(follow_label, use_container_width=True):
+                st.session_state.series_followed = not st.session_state.series_followed
+                st.session_state.series_follows += 1 if st.session_state.series_followed else -1
+                st.rerun()
+
+        with b3:
+            st.markdown('<div class="btn-like"></div>', unsafe_allow_html=True)
+            like_label = "👍 Đã thích" if st.session_state.series_liked else "👍 Thích"
+            if st.button(like_label, use_container_width=True):
+                st.session_state.series_liked = not st.session_state.series_liked
+                st.session_state.series_likes += 1 if st.session_state.series_liked else -1
+                st.rerun()
+
+    st.divider()
+
+    # Mục Giới Thiệu
+    st.markdown('<div class="detail-subhead">ⓘ Giới Thiệu</div>', unsafe_allow_html=True)
+    if st.session_state.expand_synopsis:
+        st.markdown(
+            """
+            <div class="synopsis-text">
+                <strong>Nhật Ký Mùa Bận</strong> là series webtoon hài hước, chân thực xoay quanh hành trình sinh tồn qua mùa quyết toán của <strong>Minh</strong> — chàng Junior Auditor mới ra trường đầy nhiệt huyết nhưng luôn ám ảnh bởi những con số lệch 1 đồng lúc 2 giờ sáng — cùng <strong>Chị Lan</strong>, nữ Kế toán trưởng "thép" với khả năng liếc mắt bắt lỗi chuẩn mực VAS/IFRS nhanh hơn cả hàm Excel.<br><br>
+                Từ những đêm thức trắng đối chiếu sổ phụ ngân hàng cho tới các chuyến đi kiểm kê kho đông lạnh -20°C ngay chiều 31/12, mỗi chương truyện không chỉ mang lại tiếng cười giải tỏa áp lực mùa bận mà còn lồng ghép các tình huống nghiệp vụ thực tế kèm câu hỏi trắc nghiệm cuối chương giúp bạn nắm vững kiến thức kế toán – kiểm toán một cách nhẹ nhàng nhất.
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    else:
+        st.markdown(
+            """
+            <div class="synopsis-text">
+                <strong>Nhật Ký Mùa Bận</strong> là series webtoon hài hước xoay quanh hành trình sinh tồn qua mùa quyết toán của Junior Auditor Minh và Kế toán trưởng Lan...
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    _, mid_btn_col, _ = st.columns([4, 1.3, 4])
+    with mid_btn_col:
+        toggle_label = "Rút Gọn" if st.session_state.expand_synopsis else "Xem Thêm"
+        if st.button(toggle_label, use_container_width=True):
+            st.session_state.expand_synopsis = not st.session_state.expand_synopsis
+            st.rerun()
+
+    # Mục Danh Sách Chương (Khung cuộn, xếp chương mới nhất lên trên)
+    st.markdown('<div class="detail-subhead">📚 Danh Sách Chương</div>', unsafe_allow_html=True)
+
+    default_dates = ["28/11/2026", "02/12/2026", "09/12/2026", "16/12/2026"]
+    with st.container(height=300, border=True):
+        # Đảo ngược danh sách để chương mới nhất nằm trên cùng giống web truyện
+        for rev_idx in range(len(stories) - 1, -1, -1):
+            ep = stories[rev_idx]
+            release_date = ep.get("release_date", default_dates[rev_idx % len(default_dates)])
+            panel_count = len(ep.get("panels", []))
+
+            c_name, c_date, c_act = st.columns([5.5, 1.5, 1.2])
+            with c_name:
+                st.markdown(
+                    f"**Chương {rev_idx + 1}:** {ep['title'].split(':', 1)[-1].strip()} "
+                    f"<span style='color:#6b7280; font-size:12.5px;'>({panel_count} khung)</span>",
+                    unsafe_allow_html=True,
+                )
+            with c_date:
+                st.markdown(f"<div style='text-align:right; color:#6b7280; padding-top:4px;'>{release_date}</div>", unsafe_allow_html=True)
+            with c_act:
+                if st.button("Đọc", key=f"chap_btn_{rev_idx}", use_container_width=True):
+                    st.session_state.selected_ep_idx = rev_idx
+                    st.session_state.series_views += 1
+                    st.session_state.view = "reader"
+                    st.rerun()
+            st.markdown("<hr style='margin:4px 0; border-top:1px solid #f3f4f6;'>", unsafe_allow_html=True)
+
+    # Mục Bình Luận
+    st.markdown(
+        f'<div class="detail-subhead" style="color:#ea580c;">💬 Bình Luận ({len(st.session_state.comments)})</div>',
+        unsafe_allow_html=True,
+    )
+    with st.form("comment_form", clear_on_submit=True):
+        c_user, c_text = st.columns([1.5, 4.5])
+        with c_user:
+            user_name = st.text_input("Tên hiển thị", placeholder="VD: Auditor tập sự")
+        with c_text:
+            user_cmt = st.text_input("Nội dung bình luận", placeholder="Chia sẻ cảm nghĩ của bạn về bộ truyện...")
+        submitted = st.form_submit_button("Gửi bình luận")
+        if submitted and user_cmt.strip():
+            st.session_state.comments.insert(
+                0,
+                {
+                    "user": user_name.strip() if user_name.strip() else "Độc giả ẩn danh",
+                    "time": "Vừa xong",
+                    "text": user_cmt.strip(),
+                },
+            )
+            st.rerun()
+
+    for cmt in st.session_state.comments:
+        st.markdown(
+            f"""
+            <div style="background:#f9fafb; border:1px solid #e5e7eb; border-radius:8px; padding:10px 14px; margin-bottom:8px;">
+                <div style="font-weight:700; font-size:13.5px; color:#111827;">
+                    {cmt['user']} <span style="font-weight:400; color:#6b7280; font-size:12px;">• {cmt['time']}</span>
+                </div>
+                <div style="font-size:14px; color:#374151; margin-top:4px;">{cmt['text']}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+
+# ================= 3. TRANG ĐỌC TRUYỆN CHI TIẾT =================
+def render_reader_page(stories: list):
     if not stories:
-        st.error("Chưa tìm thấy dữ liệu trong file stories.json.")
+        st.error("Chưa có dữ liệu truyện trong file stories.json.")
         return
 
-    episode_titles = [ep["title"] for ep in stories]
-    selected_title = st.selectbox("📖 Chọn tập muốn đọc:", episode_titles)
-    current_ep = next(ep for ep in stories if ep["title"] == selected_title)
+    if "selected_ep_idx" not in st.session_state:
+        st.session_state.selected_ep_idx = 0
+
+    # Đảm bảo chỉ số chương hợp lệ
+    ep_idx = max(0, min(st.session_state.selected_ep_idx, len(stories) - 1))
+    current_ep = stories[ep_idx]
+
+    # Thanh điều hướng đầu trang đọc
+    nav1, nav2, nav3, nav4 = st.columns([1.8, 3.2, 1.3, 1.3])
+    with nav1:
+        if st.button("← Danh sách chương", use_container_width=True):
+            st.session_state.view = "detail"
+            st.rerun()
+    with nav2:
+        episode_titles = [ep["title"] for ep in stories]
+        chosen = st.selectbox("Chuyển nhanh chương:", episode_titles, index=ep_idx, label_visibility="collapsed")
+        if episode_titles.index(chosen) != ep_idx:
+            st.session_state.selected_ep_idx = episode_titles.index(chosen)
+            st.rerun()
+    with nav3:
+        if st.button("⬅️ Chap trước", disabled=(ep_idx == 0), use_container_width=True):
+            st.session_state.selected_ep_idx -= 1
+            st.rerun()
+    with nav4:
+        if st.button("Chap sau ➡️", disabled=(ep_idx >= len(stories) - 1), use_container_width=True):
+            st.session_state.selected_ep_idx += 1
+            st.rerun()
 
     add_bubbles = st.toggle("💬 Hiển thị bong bóng lời thoại trên tranh", value=True)
     st.divider()
 
-    # Căn giữa khung truyện dọc chuẩn Webtoon
+    # Hiển thị các khung tranh căn giữa
     _, center_col, _ = st.columns([1, 2.2, 1])
     with center_col:
+        st.markdown(f"<h3 style='text-align:center; margin-bottom:16px;'>{current_ep['title']}</h3>", unsafe_allow_html=True)
+
         for idx, panel in enumerate(current_ep["panels"]):
             local_file = find_local_image(panel["image"])
             img = None
@@ -544,7 +823,7 @@ def render_reader_page(stories: list):
                 st.image(img, use_container_width=True)
 
         st.divider()
-        st.subheader("🧠 Góc Nghiệp Vụ Cuối Tập")
+        st.subheader("🧠 Góc Nghiệp Vụ Cuối Chương")
         quiz = current_ep["quiz"]
 
         user_choice = st.radio(
@@ -561,7 +840,22 @@ def render_reader_page(stories: list):
                 st.success(quiz["explanation"])
                 st.balloons()
             else:
-                st.error("Chưa chuẩn rồi! Hãy đọc lại gợi ý của chị Lan ở Khung #3 và thử lại nhé.")
+                st.error("Chưa chuẩn rồi! Hãy đọc lại tình huống trong truyện và thử lại nhé.")
+
+        st.divider()
+        b_prev, b_list, b_next = st.columns([1.3, 1.5, 1.3])
+        with b_prev:
+            if st.button("⬅️ Chương trước", key="bot_prev", disabled=(ep_idx == 0), use_container_width=True):
+                st.session_state.selected_ep_idx -= 1
+                st.rerun()
+        with b_list:
+            if st.button("📚 Mục lục chương", key="bot_list", use_container_width=True):
+                st.session_state.view = "detail"
+                st.rerun()
+        with b_next:
+            if st.button("Chương sau ➡️", key="bot_next", disabled=(ep_idx >= len(stories) - 1), use_container_width=True):
+                st.session_state.selected_ep_idx += 1
+                st.rerun()
 
 
 # ================= ĐIỀU HƯỚNG CHÍNH =================
@@ -574,6 +868,8 @@ def main():
 
     if st.session_state.view == "home":
         render_home_page(stories)
+    elif st.session_state.view == "detail":
+        render_detail_page(stories)
     else:
         render_reader_page(stories)
 
