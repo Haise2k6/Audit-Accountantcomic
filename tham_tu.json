@@ -1,7 +1,7 @@
 [
   {
     "id": "tham_tu_tap_1",
-    "title": "Chương 1: Bản hợp đồng 30 tỷ lúc nửa đêm",
+    "title": "Chương 1: Doanh thu ma 30 tỷ lúc nửa đêm",
     "series": "Thám Tử Kiểm Toán",
     "release_date": "02/12/2026",
     "author": "Kế Kiểm Studio AI",
@@ -9,16 +9,16 @@
       {
         "panel_number": 1,
         "image": "assets/tham_tu_1/panel_1",
-        "prompt": "Korean BL manhwa style, Seo Ji-hoon sleeping at desk at night, Kang Tae-hyun watching softly.",
+        "prompt": "High-end Korean BL manhwa style, Hai Dang draping black suit jacket over sleeping Gia Bao at night.",
         "bubbles": [
           {
             "speaker": "Dẫn truyện",
-            "text": "23:45 PM – Trụ sở khách hàng tại Gangnam, Seoul. Chỉ còn 48 giờ trước hạn phát hành Báo cáo kiểm toán...",
+            "text": "23:30 PM – Tuần cuối cùng trước kỳ phát hành Báo cáo kiểm toán...",
             "position": "top-banner"
           },
           {
-            "speaker": "Kang Tae-hyun",
-            "text": "Cậu nhóc này... Bảo về nghỉ trước đi mà vẫn cố đối chiếu nốt đống sổ cái này sao.",
+            "speaker": "Hải Đăng",
+            "text": "Cậu nhóc này... Lại thức trắng kiểm tra chứng từ nữa rồi.",
             "position": "bottom-right"
           }
         ]
@@ -26,23 +26,28 @@
       {
         "panel_number": 2,
         "image": "assets/tham_tu_1/panel_2",
-        "prompt": "Korean BL manhwa style, Kang Tae-hyun draping black suit jacket over sleeping Seo Ji-hoon.",
+        "prompt": "High-end Korean BL manhwa style, Gia Bao waking up blushing with suit jacket on shoulders, spotting laptop anomaly.",
         "bubbles": [
           {
-            "speaker": "Kang Tae-hyun",
-            "text": "Điều hòa ban đêm lạnh thế này, cảm lạnh thì lấy ai làm trợ thủ cho tôi đây.",
-            "position": "top-right"
+            "speaker": "Gia Bảo",
+            "text": "Áo của anh Đăng...? Khoan đã, sao doanh thu ngày 30/12 lại tăng đột biến 30 tỷ thế này?!",
+            "position": "top-left"
           }
         ]
       },
       {
         "panel_number": 3,
         "image": "assets/tham_tu_1/panel_3",
-        "prompt": "Korean BL manhwa style, Seo Ji-hoon waking up blushing with black suit jacket on shoulders.",
+        "prompt": "High-end Korean BL manhwa style, Hai Dang leaning close over Gia Bao chair pointing at laptop, Gia Bao blushing.",
         "bubbles": [
           {
-            "speaker": "Seo Ji-hoon",
-            "text": "(Mùi gỗ trầm... Là áo vest của Trưởng phòng Kang?!)",
+            "speaker": "Hải Đăng",
+            "text": "Đưa tôi xem nào. Lô hàng xuất cho Công ty X sao?",
+            "position": "top-right"
+          },
+          {
+            "speaker": "Gia Bảo",
+            "text": "(G-gần quá...!) Dạ vâng, hóa đơn đã xuất nhưng em thấy có gì đó không ổn!",
             "position": "bottom-left"
           }
         ]
@@ -50,16 +55,11 @@
       {
         "panel_number": 4,
         "image": "assets/tham_tu_1/panel_4",
-        "prompt": "Korean BL manhwa style, close-up hands brushing while passing warm canned coffee.",
+        "prompt": "High-end Korean BL manhwa style, close up invoice next to unsigned delivery receipt and GPS truck map.",
         "bubbles": [
           {
-            "speaker": "Kang Tae-hyun",
-            "text": "Tỉnh rồi thì uống chút cà phê ấm đi, Ji-hoon.",
-            "position": "top-right"
-          },
-          {
-            "speaker": "Seo Ji-hoon",
-            "text": "D-dạ! Em cảm ơn Trưởng phòng ạ!",
+            "speaker": "Hải Đăng",
+            "text": "Hóa đơn xuất ngày 30/12, nhưng Biên bản giao hàng chưa có chữ ký nhận và GPS xe tải vẫn nằm im trong kho. Doanh thu chưa đủ điều kiện ghi nhận!",
             "position": "bottom-left"
           }
         ]
@@ -67,215 +67,76 @@
       {
         "panel_number": 5,
         "image": "assets/tham_tu_1/panel_5",
-        "prompt": "Korean BL manhwa style, Seo Ji-hoon spotting anomaly on laptop spreadsheet.",
+        "prompt": "High-end Korean BL manhwa style, CFO slamming table angrily, Gia Bao calmly presenting audit evidence folder.",
         "bubbles": [
           {
-            "speaker": "Seo Ji-hoon",
-            "text": "Khoan đã... Nhìn khoản mục Doanh thu ngày 30/12 này đi. Tự nhiên tăng vọt thêm đúng 30 tỷ won!",
-            "position": "bottom-left"
+            "speaker": "CFO Khách hàng",
+            "text": "Hóa đơn đỏ đã xuất hợp lệ rồi! Các cậu bắt bẻ từng ngày như vậy thì sao chúng tôi kịp niêm yết?!",
+            "position": "top-left"
+          },
+          {
+            "speaker": "Gia Bảo",
+            "text": "Theo chuẩn mực VAS 14, doanh thu chỉ được ghi nhận khi đã chuyển giao phần lớn rủi ro và lợi ích gắn liền với quyền sở hữu hàng hóa.",
+            "position": "bottom-right"
           }
         ]
       },
       {
         "panel_number": 6,
         "image": "assets/tham_tu_1/panel_6",
-        "prompt": "Korean BL manhwa style, Kang Tae-hyun leaning close over Ji-hoon chair pointing at screen.",
+        "prompt": "High-end Korean BL manhwa style, Hai Dang stepping in front of Gia Bao adjusting silver glasses with cold gaze.",
         "bubbles": [
           {
-            "speaker": "Kang Tae-hyun",
-            "text": "Đưa tôi xem nào. Lô hàng xuất cho đối tác chiến lược vào sát ngày khóa sổ sao?",
+            "speaker": "Hải Đăng",
+            "text": "Nếu ông còn gây áp lực cho nhân sự của tôi, chúng tôi buộc phải phát hành ý kiến kiểm toán ngoại trừ cho toàn bộ khoản 30 tỷ này.",
             "position": "top-right"
+          },
+          {
+            "speaker": "Gia Bảo",
+            "text": "Anh Đăng...",
+            "position": "bottom-left"
           }
         ]
       },
       {
         "panel_number": 7,
         "image": "assets/tham_tu_1/panel_7",
-        "prompt": "Korean BL manhwa style, close-up side profile of Seo Ji-hoon blushing deeply.",
+        "prompt": "High-end Korean BL manhwa style, defeated CFO signing audit adjustment, Hai Dang and Gia Bao watching.",
         "bubbles": [
           {
-            "speaker": "Seo Ji-hoon",
-            "text": "(G-gần quá... Hơi thở của anh ấy ngay bên tai mình, tập trung vào số liệu nào Ji-hoon ơi!)",
-            "position": "bottom-left"
+            "speaker": "Dẫn truyện",
+            "text": "Trước Thư xác nhận công nợ từ bên mua phủ nhận việc nhận hàng, CFO đành ký bút toán điều chỉnh giảm doanh thu sai kỳ.",
+            "position": "top-banner"
           }
         ]
       },
       {
         "panel_number": 8,
         "image": "assets/tham_tu_1/panel_8",
-        "prompt": "Korean BL manhwa style, close-up tax invoice stamped Dec 30 next to unsigned delivery form.",
+        "prompt": "High-end Korean BL manhwa style, Hai Dang holding black umbrella over Gia Bao in night rain adjusting his collar.",
         "bubbles": [
           {
-            "speaker": "Kang Tae-hyun",
-            "text": "Hóa đơn thuế đã xuất ngày 30/12, nhưng Biên bản bàn giao lại trống trơn chữ ký bên mua. Rất có mùi ghi nhận doanh thu khống.",
-            "position": "bottom-left"
-          }
-        ]
-      },
-      {
-        "panel_number": 9,
-        "image": "assets/tham_tu_1/panel_9",
-        "prompt": "Korean BL manhwa style, Kang Tae-hyun holding car keys glancing back at Ji-hoon.",
-        "bubbles": [
-          {
-            "speaker": "Kang Tae-hyun",
-            "text": "Đi thôi. Chúng ta xuống thẳng kho ngoại quan kiểm tra thực tế ngay trong đêm nay.",
-            "position": "top-right"
-          }
-        ]
-      },
-      {
-        "panel_number": 10,
-        "image": "assets/tham_tu_1/panel_10",
-        "prompt": "Korean BL manhwa style, dark logistics warehouse at 1 AM, Ji-hoon shining flashlight on untouched pallets.",
-        "bubbles": [
-          {
-            "speaker": "Seo Ji-hoon",
-            "text": "Bắt quả tang rồi! Toàn bộ lô hàng 30 tỷ vẫn nằm nguyên đai nguyên kiện trong kho, dữ liệu GPS xe tải cũng chưa hề xuất bến!",
-            "position": "bottom-left"
-          }
-        ]
-      },
-      {
-        "panel_number": 11,
-        "image": "assets/tham_tu_1/panel_11",
-        "prompt": "Korean BL manhwa style, middle-aged Korean CFO slamming palm on boardroom table angrily.",
-        "bubbles": [
-          {
-            "speaker": "Dẫn truyện",
-            "text": "09:00 AM hôm sau – Phòng họp Hội đồng quản trị...",
-            "position": "top-banner"
-          },
-          {
-            "speaker": "CFO Khách hàng",
-            "text": "Hóa đơn đỏ đã xuất hợp lệ! Các cậu bắt bẻ từng ngày như vậy thì sao chúng tôi kịp hồ sơ niêm yết?!",
-            "position": "bottom-left"
-          }
-        ]
-      },
-      {
-        "panel_number": 12,
-        "image": "assets/tham_tu_1/panel_12",
-        "prompt": "Korean BL manhwa style, CFO pointing aggressively across boardroom table.",
-        "bubbles": [
-          {
-            "speaker": "CFO Khách hàng",
-            "text": "Nếu nhóm kiểm toán các cậu không ký thông qua khoản 30 tỷ này, năm sau đừng hòng giữ hợp đồng với tập đoàn chúng tôi!",
-            "position": "top-left"
-          }
-        ]
-      },
-      {
-        "panel_number": 13,
-        "image": "assets/tham_tu_1/panel_13",
-        "prompt": "Korean BL manhwa style, Seo Ji-hoon calmly sliding audit evidence folder across table.",
-        "bubbles": [
-          {
-            "speaker": "Seo Ji-hoon",
-            "text": "Thưa Giám đốc, theo chuẩn mực IFRS 15 và VAS 14, doanh thu chỉ được ghi nhận khi quyền kiểm soát hàng hóa đã thực sự chuyển giao cho khách hàng.",
-            "position": "bottom-right"
-          }
-        ]
-      },
-      {
-        "panel_number": 14,
-        "image": "assets/tham_tu_1/panel_14",
-        "prompt": "Korean BL manhwa style, angry CFO standing up abruptly raising voice.",
-        "bubbles": [
-          {
-            "speaker": "CFO Khách hàng",
-            "text": "Cậu nhóc ranh con! Cậu dám dạy đời tôi về chuẩn mực kế toán à?!",
-            "position": "top-left"
-          }
-        ]
-      },
-      {
-        "panel_number": 15,
-        "image": "assets/tham_tu_1/panel_15",
-        "prompt": "Korean BL manhwa style, Kang Tae-hyun stepping in front of Ji-hoon adjusting silver glasses.",
-        "bubbles": [
-          {
-            "speaker": "Kang Tae-hyun",
-            "text": "Người đang trình bày bằng chứng kiểm toán hợp pháp là Senior Auditor của tôi. Đề nghị ông giữ thái độ chuyên nghiệp.",
+            "speaker": "Hải Đăng",
+            "text": "Hôm nay làm tốt lắm, thám tử nhỏ. Đêm nay cấm thức khuya nữa, tôi đưa cậu về.",
             "position": "top-right"
           },
           {
-            "speaker": "Seo Ji-hoon",
-            "text": "Trưởng phòng Kang...",
-            "position": "bottom-left"
-          }
-        ]
-      },
-      {
-        "panel_number": 16,
-        "image": "assets/tham_tu_1/panel_16",
-        "prompt": "Korean BL manhwa style, dramatic close-up of Kang Tae-hyun sharp eyes.",
-        "bubbles": [
-          {
-            "speaker": "Kang Tae-hyun",
-            "text": "Chúng tôi đã nhận được Thư xác nhận độc lập từ bên mua phủ nhận việc nhận hàng. Nếu không điều chỉnh, tôi sẽ phát hành Ý kiến kiểm toán ngoại trừ.",
-            "position": "bottom-left"
-          }
-        ]
-      },
-      {
-        "panel_number": 17,
-        "image": "assets/tham_tu_1/panel_17",
-        "prompt": "Korean BL manhwa style, defeated CFO signing audit adjustment form.",
-        "bubbles": [
-          {
-            "speaker": "Dẫn truyện",
-            "text": "Trước bằng chứng thép không thể chối cãi, CFO đành ký bút toán điều chỉnh giảm toàn bộ 30 tỷ doanh thu ghi nhận sai kỳ.",
-            "position": "top-banner"
-          }
-        ]
-      },
-      {
-        "panel_number": 18,
-        "image": "assets/tham_tu_1/panel_18",
-        "prompt": "Korean BL manhwa style, outside Seoul skyscraper at night in gentle rain, Ji-hoon smiling tiredly.",
-        "bubbles": [
-          {
-            "speaker": "Seo Ji-hoon",
-            "text": "Phù... Cuối cùng cũng bảo vệ được tính trung thực của Báo cáo tài chính rồi!",
-            "position": "bottom-left"
-          }
-        ]
-      },
-      {
-        "panel_number": 19,
-        "image": "assets/tham_tu_1/panel_19",
-        "prompt": "Korean BL manhwa style, Kang Tae-hyun tilting black umbrella over Ji-hoon and adjusting his collar.",
-        "bubbles": [
-          {
-            "speaker": "Kang Tae-hyun",
-            "text": "Hôm nay phản ứng rất bản lĩnh, thám tử nhỏ. Đêm nay cấm tăng ca nữa, tôi đưa cậu về.",
-            "position": "top-right"
-          }
-        ]
-      },
-      {
-        "panel_number": 20,
-        "image": "assets/tham_tu_1/panel_20",
-        "prompt": "Korean BL manhwa style, romantic close-up under black umbrella at night in Seoul.",
-        "bubbles": [
-          {
-            "speaker": "Seo Ji-hoon",
-            "text": "(Vai áo anh ấy ướt hết vì che ô cho mình rồi... Mùa kiểm toán này hình như không còn lạnh nữa.)",
+            "speaker": "Gia Bảo",
+            "text": "V-vâng ạ... (Vai anh ấy ướt hết vì che ô cho mình rồi...)",
             "position": "bottom-left"
           }
         ]
       }
     ],
     "quiz": {
-      "question": "Trong Chương 1, việc doanh nghiệp xuất hóa đơn vào ngày 30/12 nhưng hàng hóa vẫn nằm nguyên trong kho đến sang năm mới mới giao cho khách vi phạm cơ sở dẫn liệu (Assertion) nào của khoản mục Doanh thu?",
+      "question": "Theo Chuẩn mực Kế toán Việt Nam số 14 (VAS 14) và Chuẩn mực Kiểm toán số 500 (VSA 500), việc doanh nghiệp xuất hóa đơn bán hàng vào ngày 30/12 nhưng đến tháng 1 năm sau mới giao hàng cho khách vi phạm cơ sở dẫn liệu nào?",
       "options": [
         "A. Tính đúng kỳ (Cut-off) và Tính hiện hữu/Phát sinh (Occurrence).",
         "B. Tính đánh giá và phân bổ tài sản cố định.",
         "C. Quyền sở hữu đối với tiền gửi ngân hàng."
       ],
       "answer_index": 0,
-      "explanation": "Chính xác! Ghi nhận doanh thu khi chưa chuyển giao quyền kiểm soát hàng hóa (chưa giao hàng) là hành vi thổi phồng doanh thu cuối năm, vi phạm trực tiếp cơ sở dẫn liệu Tính đúng kỳ (Cut-off) và Tính phát sinh (Occurrence) theo chuẩn mực kiểm toán ISA 315 / VSA 315."
+      "explanation": "Chính xác! Xuất hóa đơn cuối năm khi hàng chưa giao là thủ thuật 'thổi phồng doanh thu' kinh điển nhằm làm đẹp BCTC năm cũ, vi phạm trực tiếp cơ sở dẫn liệu Tính đúng kỳ (Cut-off) và Tính phát sinh (Occurrence)."
     }
   }
 ]
