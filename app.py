@@ -140,7 +140,7 @@ st.markdown(
         margin: 2px 0 8px 0;
     }
 
-    /* ================= TRANG CHI TIẾT TRUYỆN (GIỐNG MẪU) ================= */
+    /* Trang chi tiết truyện */
     .detail-cover-box {
         border-radius: 10px;
         overflow: hidden;
@@ -258,24 +258,28 @@ st.markdown(
 
 # ================= CÁC HÀM XỬ LÝ DỮ LIỆU & HÌNH ẢNH =================
 @st.cache_data
-def load_stories(filepath: str = "stories.json"):
-    if os.path.exists(filepath):
-        with open(filepath, "r", encoding="utf-8") as f:
-            return json.load(f)
+def load_series_episodes(series_id: str) -> list:
+    filename = "tham_tu.json" if series_id == "tham_tu" else "stories.json"
+    if os.path.exists(filename):
+        try:
+            with open(filename, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception as e:
+            st.error(f"Lỗi cú pháp trong file {filename}: {e}")
     return []
 
 
 def find_local_image(base_path: str) -> str | None:
+    """Tìm ảnh chính xác trong thư mục của tập truyện đó (không phân biệt chữ hoa/thường)."""
+    folder = os.path.dirname(base_path)
     target_name = os.path.basename(base_path).lower()
-    search_dirs = [os.path.dirname(base_path), "assets", "assets/tap_1", "assets/tap_2"]
     valid_exts = (".webp", ".png", ".jpg", ".jpeg", ".jfif")
 
-    for folder in search_dirs:
-        if folder and os.path.exists(folder) and os.path.isdir(folder):
-            for fname in os.listdir(folder):
-                name_no_ext, ext = os.path.splitext(fname)
-                if name_no_ext.lower() == target_name and ext.lower() in valid_exts:
-                    return os.path.join(folder, fname)
+    if folder and os.path.exists(folder) and os.path.isdir(folder):
+        for fname in os.listdir(folder):
+            name_no_ext, ext = os.path.splitext(fname)
+            if name_no_ext.lower() == target_name and ext.lower() in valid_exts:
+                return os.path.join(folder, fname)
     return None
 
 
@@ -407,7 +411,7 @@ def draw_speech_bubbles(img: Image.Image, bubbles: list) -> Image.Image:
 
         curr_y = y1 + padding_y
         if speaker:
-            speaker_color = "#1D4ED8" if "Minh" in speaker else "#B91C1C"
+            speaker_color = "#1D4ED8" if any(k in speaker for k in ["Minh", "Ji-hoon", "Tae-hyun"]) else "#B91C1C"
             draw.text((x1 + padding_x, curr_y), f"{speaker}:", fill=speaker_color, font=font_speaker)
             curr_y += speaker_h
         for line in lines:
@@ -417,11 +421,87 @@ def draw_speech_bubbles(img: Image.Image, bubbles: list) -> Image.Image:
     return img.convert("RGB")
 
 
-def get_series_cover_src() -> str:
+def get_series_metadata(series_id: str) -> dict:
+    """Thông tin chi tiết riêng cho từng đầu truyện."""
+    if series_id == "tham_tu":
+        cover_path = (
+            find_local_image("assets/tham_tu_1/cover")
+            or find_local_image("assets/tham_tu_1/panel_19")
+            or find_local_image("assets/tham_tu_1/panel_1")
+        )
+        cover_src = (
+            image_to_base64(cover_path)
+            if cover_path
+            else make_placeholder_cover("THÁM TỬ KIỂM TOÁN", "Korean BL Manhwa", "#065F46")
+        )
+        return {
+            "id": "tham_tu",
+            "title": "Thám Tử Kiểm Toán (Audit Detective)",
+            "short_title": "Thám Tử Kiểm Toán",
+            "genre_short": "Korean BL • Trinh thám BCTC",
+            "cover": cover_src,
+            "created_date": "02/12/2026",
+            "author": "Kế Kiểm Studio AI",
+            "status": "Đang ra (20 khung/chương)",
+            "age": "16+ (Công sở & Boy Love)",
+            "tags": ["Boy Love", "Korean Manhwa", "Trinh thám BCTC", "Kiểm toán", "Lãng mạn công sở"],
+            "synopsis_full": (
+                "<strong>Thám Tử Kiểm Toán</strong> lấy bối cảnh tại một hãng kiểm toán hàng đầu ở Gangnam, Seoul. "
+                "<strong>Seo Ji-hoon</strong> — chàng Senior Auditor thông minh, nhạy bén với từng con số nhưng lại cực kỳ dễ đỏ mặt — "
+                "cùng <strong>Kang Tae-hyun</strong>, vị Senior Audit Manager lạnh lùng, sắc sảo và luôn ngầm che chở cho cậu qua những đêm tăng ca xuyên màn đêm.<br><br>"
+                "Đằng sau những bản Báo cáo tài chính hào nhoáng chuẩn bị lên sàn chứng khoán là hàng loạt thủ thuật gian lận tinh vi: "
+                "doanh thu ma ghi nhận sai kỳ (Cut-off), hàng tồn kho ảo hay các giao dịch bên liên quan đầy mờ ám. "
+                "Giữa những pha đấu trí căng thẳng với các tập đoàn lớn là những khoảnh khắc rung động ngọt ngào dưới ánh đèn đêm Seoul."
+            ),
+            "synopsis_short": (
+                "<strong>Thám Tử Kiểm Toán</strong> xoay quanh màn hợp tác phá giải các vụ gian lận Báo cáo tài chính tại Seoul của "
+                "Senior Auditor Seo Ji-hoon và Manager lạnh lùng Kang Tae-hyun..."
+            ),
+            "default_likes": 412,
+            "default_follows": 2890,
+            "default_views": 31450,
+            "default_comments": [
+                {"user": "Hủ Nữ Ngành Kiểm", "time": "1 giờ trước", "text": "Trưởng phòng Kang khoác áo vest lên vai Ji-hoon lúc nửa đêm xỉu ngang luôn á trời 😍"},
+                {"user": "Auditor Gangnam", "time": "5 giờ trước", "text": "Vừa có hint BL ngọt lịm vừa soi lỗi Cut-off chuẩn IFRS 15, đọc cuốn không dứt ra được!"},
+            ],
+        }
+
+    # Mặc định: Nhật Ký Mùa Bận
     cover_path = find_local_image("assets/tap_1/cover") or find_local_image("assets/tap_1/panel_1")
-    if cover_path:
-        return image_to_base64(cover_path)
-    return make_placeholder_cover("NHẬT KÝ MÙA BẬN", "Webtoon Kế - Kiểm", "#1E3A8A")
+    cover_src = (
+        image_to_base64(cover_path)
+        if cover_path
+        else make_placeholder_cover("NHẬT KÝ MÙA BẬN", "Webtoon Kế - Kiểm", "#1E3A8A")
+    )
+    return {
+        "id": "nhat_ky_mua_ban",
+        "title": "Nhật Ký Mùa Bận (Audit Season Diaries)",
+        "short_title": "Nhật Ký Mùa Bận",
+        "genre_short": "Hài công sở • Kế - Kiểm",
+        "cover": cover_src,
+        "created_date": "28/11/2026",
+        "author": "Kế Kiểm Studio AI",
+        "status": "Đang ra (Cập nhật hàng tuần)",
+        "age": "Mọi lứa tuổi (Đặc biệt dân Kế - Kiểm)",
+        "tags": ["Hài công sở", "Kế toán - Kiểm toán", "Đời thường", "Webtoon AI"],
+        "synopsis_full": (
+            "<strong>Nhật Ký Mùa Bận</strong> là series webtoon hài hước, chân thực xoay quanh hành trình sinh tồn qua mùa quyết toán của "
+            "<strong>Minh</strong> — chàng Junior Auditor mới ra trường đầy nhiệt huyết nhưng luôn ám ảnh bởi những con số lệch 1 đồng lúc 2 giờ sáng — "
+            "cùng <strong>Chị Lan</strong>, nữ Kế toán trưởng 'thép' với khả năng liếc mắt bắt lỗi chuẩn mực VAS/IFRS nhanh hơn cả hàm Excel.<br><br>"
+            "Từ những đêm thức trắng đối chiếu sổ phụ ngân hàng cho tới các chuyến đi kiểm kê kho đông lạnh -20°C ngay chiều 31/12, "
+            "mỗi chương truyện không chỉ mang lại tiếng cười giải tỏa áp lực mùa bận mà còn lồng ghép các tình huống nghiệp vụ thực tế."
+        ),
+        "synopsis_short": (
+            "<strong>Nhật Ký Mùa Bận</strong> là series webtoon hài hước xoay quanh hành trình sinh tồn qua mùa quyết toán của Junior Auditor Minh và Kế toán trưởng Lan..."
+        ),
+        "default_likes": 248,
+        "default_follows": 1420,
+        "default_views": 18540,
+        "default_comments": [
+            {"user": "Junior Auditor Mất Ngủ", "time": "2 giờ trước", "text": "Chương 1 lệch 1 đồng lúc 2h sáng chạm đúng nỗi đau nghề nghiệp luôn á trời 😂"},
+            {"user": "Kế Toán Tổng Hợp 99", "time": "1 ngày trước", "text": "Chị Lan ngầu đét! Đúng chuẩn Kế toán trưởng nhà người ta, liếc phát ra ngay dòng sai."},
+        ],
+    }
 
 
 # ================= THANH ĐIỀU HƯỚNG =================
@@ -446,7 +526,7 @@ def render_navbar():
 
 
 # ================= 1. TRANG CHỦ =================
-def render_home_page(stories: list):
+def render_home_page():
     if "filter_tab" not in st.session_state:
         st.session_state.filter_tab = "Trending"
 
@@ -471,24 +551,28 @@ def render_home_page(stories: list):
             st.rerun()
 
     st.write("")
-    cover_1_src = get_series_cover_src()
+
+    meta_1 = get_series_metadata("nhat_ky_mua_ban")
+    meta_2 = get_series_metadata("tham_tu")
+    eps_1 = load_series_episodes("nhat_ky_mua_ban")
+    eps_2 = load_series_episodes("tham_tu")
 
     series_catalog = [
         {
             "id": "nhat_ky_mua_ban",
-            "title": "Nhật Ký Mùa Bận",
-            "genre": f"Hài công sở • {len(stories)} Chương",
+            "title": meta_1["short_title"],
+            "genre": f"{meta_1['genre_short']} ({len(eps_1)} Chap)",
             "rank_delta": "▲ 8",
-            "cover": cover_1_src,
+            "cover": meta_1["cover"],
             "available": True,
         },
         {
             "id": "tham_tu",
-            "title": "Thám Tử Kiểm Toán",
-            "genre": "Trinh thám BCTC",
-            "rank_delta": "▲ 10",
-            "cover": make_placeholder_cover("THÁM TỬ KIỂM TOÁN", "Sắp ra mắt", "#065F46"),
-            "available": False,
+            "title": meta_2["short_title"],
+            "genre": f"{meta_2['genre_short']} ({len(eps_2)} Chap)",
+            "rank_delta": "▲ 15",
+            "cover": meta_2["cover"],
+            "available": True,
         },
         {
             "id": "no_co",
@@ -517,7 +601,7 @@ def render_home_page(stories: list):
     ]
 
     if st.session_state.filter_tab == "Popular":
-        series_catalog = [series_catalog[0], series_catalog[2], series_catalog[1], series_catalog[4], series_catalog[3]]
+        series_catalog = [series_catalog[1], series_catalog[0], series_catalog[2], series_catalog[4], series_catalog[3]]
 
     cols = st.columns(5, gap="medium")
     for idx, item in enumerate(series_catalog):
@@ -539,35 +623,42 @@ def render_home_page(stories: list):
             )
             if item["available"]:
                 if st.button("📖 Xem chi tiết", key=f"open_{item['id']}", use_container_width=True):
+                    st.session_state.selected_series_id = item["id"]
                     st.session_state.view = "detail"
                     st.rerun()
             else:
                 st.button("🔒 Sắp ra mắt", key=f"soon_{item['id']}", disabled=True, use_container_width=True)
 
 
-# ================= 2. TRANG CHI TIẾT TRUYỆN (GIỚI THIỆU & DANH SÁCH CHƯƠNG) =================
-def render_detail_page(stories: list):
-    # Khởi tạo các chỉ số tương tác
-    if "series_likes" not in st.session_state:
-        st.session_state.series_likes = 248
-    if "series_liked" not in st.session_state:
-        st.session_state.series_liked = False
-    if "series_follows" not in st.session_state:
-        st.session_state.series_follows = 1420
-    if "series_followed" not in st.session_state:
-        st.session_state.series_followed = False
-    if "series_views" not in st.session_state:
-        st.session_state.series_views = 18540
+# ================= 2. TRANG CHI TIẾT TRUYỆN =================
+def render_detail_page():
+    series_id = st.session_state.get("selected_series_id", "nhat_ky_mua_ban")
+    meta = get_series_metadata(series_id)
+    stories = load_series_episodes(series_id)
+
+    # Khởi tạo state tương tác riêng cho từng bộ truyện
+    likes_key = f"likes_{series_id}"
+    liked_key = f"liked_{series_id}"
+    follows_key = f"follows_{series_id}"
+    followed_key = f"followed_{series_id}"
+    views_key = f"views_{series_id}"
+    cmts_key = f"comments_{series_id}"
+
+    if likes_key not in st.session_state:
+        st.session_state[likes_key] = meta["default_likes"]
+    if liked_key not in st.session_state:
+        st.session_state[liked_key] = False
+    if follows_key not in st.session_state:
+        st.session_state[follows_key] = meta["default_follows"]
+    if followed_key not in st.session_state:
+        st.session_state[followed_key] = False
+    if views_key not in st.session_state:
+        st.session_state[views_key] = meta["default_views"]
+    if cmts_key not in st.session_state:
+        st.session_state[cmts_key] = list(meta["default_comments"])
     if "expand_synopsis" not in st.session_state:
         st.session_state.expand_synopsis = True
-    if "comments" not in st.session_state:
-        st.session_state.comments = [
-            {"user": "Junior Auditor Mất Ngủ", "time": "2 giờ trước", "text": "Chương 1 lệch 1 đồng lúc 2h sáng chạm đúng nỗi đau nghề nghiệp luôn á trời 😂"},
-            {"user": "Kế Toán Tổng Hợp 99", "time": "1 ngày trước", "text": "Chị Lan ngầu đét! Đúng chuẩn Kế toán trưởng nhà người ta, liếc phát ra ngay dòng sai."},
-            {"user": "Sinh Viên Kiểm Toán K64", "time": "3 ngày trước", "text": "Đọc truyện giải trí mà cuối chương còn có trắc nghiệm ôn chuẩn mực VAS nữa, quá cuốn!"},
-        ]
 
-    # Nút quay lại Trang chủ
     col_back, _ = st.columns([1.6, 8])
     with col_back:
         if st.button("← Quay lại Trang chủ", use_container_width=True):
@@ -575,34 +666,32 @@ def render_detail_page(stories: list):
             st.rerun()
 
     st.write("")
-    cover_src = get_series_cover_src()
-
-    # Khối trên: Ảnh bìa bên trái + Thông số & 3 nút hành động bên phải
     col_left, col_right = st.columns([1.05, 2.45], gap="large")
 
     with col_left:
         st.markdown(
             f"""
             <div class="detail-cover-box">
-                <img src="{cover_src}" alt="Nhật Ký Mùa Bận" />
+                <img src="{meta['cover']}" alt="{meta['title']}" />
             </div>
             """,
             unsafe_allow_html=True,
         )
 
     with col_right:
-        st.markdown('<h1 class="detail-title">Nhật Ký Mùa Bận (Audit Season Diaries)</h1>', unsafe_allow_html=True)
+        st.markdown(f'<h1 class="detail-title">{meta["title"]}</h1>', unsafe_allow_html=True)
 
+        tags_html = "".join([f'<span class="genre-tag">{t}</span>' for t in meta["tags"]])
         st.markdown(
             f"""
             <table class="meta-table">
                 <tr>
                     <td class="meta-label">📅 Ngày tạo</td>
-                    <td class="meta-value">28/11/2026</td>
+                    <td class="meta-value">{meta['created_date']}</td>
                 </tr>
                 <tr>
                     <td class="meta-label">👥 Nhóm sáng tác</td>
-                    <td class="meta-value">Kế Kiểm Studio AI</td>
+                    <td class="meta-value">{meta['author']}</td>
                 </tr>
                 <tr>
                     <td class="meta-label">📑 Tổng số chap</td>
@@ -610,85 +699,61 @@ def render_detail_page(stories: list):
                 </tr>
                 <tr>
                     <td class="meta-label">📡 Tình trạng</td>
-                    <td class="meta-value" style="color:#059669;">Đang ra (Cập nhật hàng tuần)</td>
+                    <td class="meta-value" style="color:#059669;">{meta['status']}</td>
                 </tr>
                 <tr>
                     <td class="meta-label">👤 Độ tuổi</td>
-                    <td class="meta-value">Mọi lứa tuổi (Đặc biệt dân Kế - Kiểm)</td>
+                    <td class="meta-value">{meta['age']}</td>
                 </tr>
                 <tr>
                     <td class="meta-label">👍 Lượt thích</td>
-                    <td class="meta-value">{st.session_state.series_likes:,}</td>
+                    <td class="meta-value">{st.session_state[likes_key]:,}</td>
                 </tr>
                 <tr>
                     <td class="meta-label">❤️ Lượt theo dõi</td>
-                    <td class="meta-value">{st.session_state.series_follows:,}</td>
+                    <td class="meta-value">{st.session_state[follows_key]:,}</td>
                 </tr>
                 <tr>
                     <td class="meta-label">👁️ Lượt xem</td>
-                    <td class="meta-value">{st.session_state.series_views:,}</td>
+                    <td class="meta-value">{st.session_state[views_key]:,}</td>
                 </tr>
             </table>
-
-            <div class="tag-row">
-                <span class="genre-tag">Hài công sở</span>
-                <span class="genre-tag">Kế toán - Kiểm toán</span>
-                <span class="genre-tag">Đời thường</span>
-                <span class="genre-tag">Webtoon AI</span>
-            </div>
+            <div class="tag-row">{tags_html}</div>
             """,
             unsafe_allow_html=True,
         )
 
-        # Bộ 3 nút: Đọc từ đầu (Xanh lá) | Theo dõi (Hồng) | Thích (Tím)
         b1, b2, b3, _ = st.columns([1.4, 1.4, 1.3, 1.5])
         with b1:
             st.markdown('<div class="btn-read-start"></div>', unsafe_allow_html=True)
-            if st.button("📖 Đọc từ đầu", use_container_width=True):
+            if st.button("📖 Đọc từ đầu", use_container_width=True, disabled=(len(stories) == 0)):
                 st.session_state.selected_ep_idx = 0
-                st.session_state.series_views += 1
+                st.session_state[views_key] += 1
                 st.session_state.view = "reader"
                 st.rerun()
 
         with b2:
             st.markdown('<div class="btn-follow"></div>', unsafe_allow_html=True)
-            follow_label = "💔 Đang theo dõi" if st.session_state.series_followed else "❤️ Theo dõi"
+            follow_label = "💔 Đang theo dõi" if st.session_state[followed_key] else "❤️ Theo dõi"
             if st.button(follow_label, use_container_width=True):
-                st.session_state.series_followed = not st.session_state.series_followed
-                st.session_state.series_follows += 1 if st.session_state.series_followed else -1
+                st.session_state[followed_key] = not st.session_state[followed_key]
+                st.session_state[follows_key] += 1 if st.session_state[followed_key] else -1
                 st.rerun()
 
         with b3:
             st.markdown('<div class="btn-like"></div>', unsafe_allow_html=True)
-            like_label = "👍 Đã thích" if st.session_state.series_liked else "👍 Thích"
+            like_label = "👍 Đã thích" if st.session_state[liked_key] else "👍 Thích"
             if st.button(like_label, use_container_width=True):
-                st.session_state.series_liked = not st.session_state.series_liked
-                st.session_state.series_likes += 1 if st.session_state.series_liked else -1
+                st.session_state[liked_key] = not st.session_state[liked_key]
+                st.session_state[likes_key] += 1 if st.session_state[liked_key] else -1
                 st.rerun()
 
     st.divider()
 
-    # Mục Giới Thiệu
+    # Giới thiệu
     st.markdown('<div class="detail-subhead">ⓘ Giới Thiệu</div>', unsafe_allow_html=True)
-    if st.session_state.expand_synopsis:
-        st.markdown(
-            """
-            <div class="synopsis-text">
-                <strong>Nhật Ký Mùa Bận</strong> là series webtoon hài hước, chân thực xoay quanh hành trình sinh tồn qua mùa quyết toán của <strong>Minh</strong> — chàng Junior Auditor mới ra trường đầy nhiệt huyết nhưng luôn ám ảnh bởi những con số lệch 1 đồng lúc 2 giờ sáng — cùng <strong>Chị Lan</strong>, nữ Kế toán trưởng "thép" với khả năng liếc mắt bắt lỗi chuẩn mực VAS/IFRS nhanh hơn cả hàm Excel.<br><br>
-                Từ những đêm thức trắng đối chiếu sổ phụ ngân hàng cho tới các chuyến đi kiểm kê kho đông lạnh -20°C ngay chiều 31/12, mỗi chương truyện không chỉ mang lại tiếng cười giải tỏa áp lực mùa bận mà còn lồng ghép các tình huống nghiệp vụ thực tế kèm câu hỏi trắc nghiệm cuối chương giúp bạn nắm vững kiến thức kế toán – kiểm toán một cách nhẹ nhàng nhất.
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-    else:
-        st.markdown(
-            """
-            <div class="synopsis-text">
-                <strong>Nhật Ký Mùa Bận</strong> là series webtoon hài hước xoay quanh hành trình sinh tồn qua mùa quyết toán của Junior Auditor Minh và Kế toán trưởng Lan...
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+    synopsis_html = meta["synopsis_full"] if st.session_state.expand_synopsis else meta["synopsis_short"]
+    st.markdown(f'<div class="synopsis-text">{synopsis_html}</div>', unsafe_allow_html=True)
 
     _, mid_btn_col, _ = st.columns([4, 1.3, 4])
     with mid_btn_col:
@@ -697,48 +762,49 @@ def render_detail_page(stories: list):
             st.session_state.expand_synopsis = not st.session_state.expand_synopsis
             st.rerun()
 
-    # Mục Danh Sách Chương (Khung cuộn, xếp chương mới nhất lên trên)
+    # Danh sách chương
     st.markdown('<div class="detail-subhead">📚 Danh Sách Chương</div>', unsafe_allow_html=True)
+    if not stories:
+        st.warning("Chưa tìm thấy chương nào. Hãy kiểm tra lại file JSON của bộ truyện này trên GitHub.")
+    else:
+        default_dates = ["28/11/2026", "02/12/2026", "04/12/2026", "11/12/2026"]
+        with st.container(height=280, border=True):
+            for rev_idx in range(len(stories) - 1, -1, -1):
+                ep = stories[rev_idx]
+                release_date = ep.get("release_date", default_dates[rev_idx % len(default_dates)])
+                panel_count = len(ep.get("panels", []))
+                clean_title = ep["title"].split(":", 1)[-1].strip()
 
-    default_dates = ["28/11/2026", "02/12/2026", "09/12/2026", "16/12/2026"]
-    with st.container(height=300, border=True):
-        # Đảo ngược danh sách để chương mới nhất nằm trên cùng giống web truyện
-        for rev_idx in range(len(stories) - 1, -1, -1):
-            ep = stories[rev_idx]
-            release_date = ep.get("release_date", default_dates[rev_idx % len(default_dates)])
-            panel_count = len(ep.get("panels", []))
+                c_name, c_date, c_act = st.columns([5.5, 1.5, 1.2])
+                with c_name:
+                    st.markdown(
+                        f"**Chương {rev_idx + 1}:** {clean_title} "
+                        f"<span style='color:#6b7280; font-size:12.5px;'>({panel_count} trang)</span>",
+                        unsafe_allow_html=True,
+                    )
+                with c_date:
+                    st.markdown(f"<div style='text-align:right; color:#6b7280; padding-top:4px;'>{release_date}</div>", unsafe_allow_html=True)
+                with c_act:
+                    if st.button("Đọc", key=f"chap_{series_id}_{rev_idx}", use_container_width=True):
+                        st.session_state.selected_ep_idx = rev_idx
+                        st.session_state[views_key] += 1
+                        st.session_state.view = "reader"
+                        st.rerun()
+                st.markdown("<hr style='margin:4px 0; border-top:1px solid #f3f4f6;'>", unsafe_allow_html=True)
 
-            c_name, c_date, c_act = st.columns([5.5, 1.5, 1.2])
-            with c_name:
-                st.markdown(
-                    f"**Chương {rev_idx + 1}:** {ep['title'].split(':', 1)[-1].strip()} "
-                    f"<span style='color:#6b7280; font-size:12.5px;'>({panel_count} khung)</span>",
-                    unsafe_allow_html=True,
-                )
-            with c_date:
-                st.markdown(f"<div style='text-align:right; color:#6b7280; padding-top:4px;'>{release_date}</div>", unsafe_allow_html=True)
-            with c_act:
-                if st.button("Đọc", key=f"chap_btn_{rev_idx}", use_container_width=True):
-                    st.session_state.selected_ep_idx = rev_idx
-                    st.session_state.series_views += 1
-                    st.session_state.view = "reader"
-                    st.rerun()
-            st.markdown("<hr style='margin:4px 0; border-top:1px solid #f3f4f6;'>", unsafe_allow_html=True)
-
-    # Mục Bình Luận
+    # Bình luận
     st.markdown(
-        f'<div class="detail-subhead" style="color:#ea580c;">💬 Bình Luận ({len(st.session_state.comments)})</div>',
+        f'<div class="detail-subhead" style="color:#ea580c;">💬 Bình Luận ({len(st.session_state[cmts_key])})</div>',
         unsafe_allow_html=True,
     )
-    with st.form("comment_form", clear_on_submit=True):
+    with st.form(f"comment_form_{series_id}", clear_on_submit=True):
         c_user, c_text = st.columns([1.5, 4.5])
         with c_user:
             user_name = st.text_input("Tên hiển thị", placeholder="VD: Auditor tập sự")
         with c_text:
             user_cmt = st.text_input("Nội dung bình luận", placeholder="Chia sẻ cảm nghĩ của bạn về bộ truyện...")
-        submitted = st.form_submit_button("Gửi bình luận")
-        if submitted and user_cmt.strip():
-            st.session_state.comments.insert(
+        if st.form_submit_button("Gửi bình luận") and user_cmt.strip():
+            st.session_state[cmts_key].insert(
                 0,
                 {
                     "user": user_name.strip() if user_name.strip() else "Độc giả ẩn danh",
@@ -748,7 +814,7 @@ def render_detail_page(stories: list):
             )
             st.rerun()
 
-    for cmt in st.session_state.comments:
+    for cmt in st.session_state[cmts_key]:
         st.markdown(
             f"""
             <div style="background:#f9fafb; border:1px solid #e5e7eb; border-radius:8px; padding:10px 14px; margin-bottom:8px;">
@@ -763,19 +829,20 @@ def render_detail_page(stories: list):
 
 
 # ================= 3. TRANG ĐỌC TRUYỆN CHI TIẾT =================
-def render_reader_page(stories: list):
+def render_reader_page():
+    series_id = st.session_state.get("selected_series_id", "nhat_ky_mua_ban")
+    stories = load_series_episodes(series_id)
+
     if not stories:
-        st.error("Chưa có dữ liệu truyện trong file stories.json.")
+        st.error("Chưa có dữ liệu chương cho bộ truyện này.")
+        if st.button("← Quay lại"):
+            st.session_state.view = "detail"
+            st.rerun()
         return
 
-    if "selected_ep_idx" not in st.session_state:
-        st.session_state.selected_ep_idx = 0
-
-    # Đảm bảo chỉ số chương hợp lệ
-    ep_idx = max(0, min(st.session_state.selected_ep_idx, len(stories) - 1))
+    ep_idx = max(0, min(st.session_state.get("selected_ep_idx", 0), len(stories) - 1))
     current_ep = stories[ep_idx]
 
-    # Thanh điều hướng đầu trang đọc
     nav1, nav2, nav3, nav4 = st.columns([1.8, 3.2, 1.3, 1.3])
     with nav1:
         if st.button("← Danh sách chương", use_container_width=True):
@@ -799,7 +866,6 @@ def render_reader_page(stories: list):
     add_bubbles = st.toggle("💬 Hiển thị bong bóng lời thoại trên tranh", value=True)
     st.divider()
 
-    # Hiển thị các khung tranh căn giữa
     _, center_col, _ = st.columns([1, 2.2, 1])
     with center_col:
         st.markdown(f"<h3 style='text-align:center; margin-bottom:16px;'>{current_ep['title']}</h3>", unsafe_allow_html=True)
@@ -811,8 +877,8 @@ def render_reader_page(stories: list):
             if local_file:
                 img = Image.open(local_file)
             else:
-                with st.spinner(f"🎨 AI đang vẽ Khung #{panel['panel_number']}..."):
-                    img_bytes = generate_ai_panel_bytes(panel["prompt"], seed=100 + idx)
+                with st.spinner(f"🎨 AI đang vẽ Trang #{panel['panel_number']}..."):
+                    img_bytes = generate_ai_panel_bytes(panel["prompt"], seed=200 + idx)
                     if img_bytes:
                         img = Image.open(io.BytesIO(img_bytes))
 
@@ -830,7 +896,7 @@ def render_reader_page(stories: list):
             quiz["question"],
             quiz["options"],
             index=None,
-            key=f"quiz_{current_ep['id']}",
+            key=f"quiz_{series_id}_{current_ep['id']}",
         )
 
         if st.button("Kiểm tra đáp án", type="primary"):
@@ -862,16 +928,17 @@ def render_reader_page(stories: list):
 def main():
     if "view" not in st.session_state:
         st.session_state.view = "home"
+    if "selected_series_id" not in st.session_state:
+        st.session_state.selected_series_id = "nhat_ky_mua_ban"
 
-    stories = load_stories()
     render_navbar()
 
     if st.session_state.view == "home":
-        render_home_page(stories)
+        render_home_page()
     elif st.session_state.view == "detail":
-        render_detail_page(stories)
+        render_detail_page()
     else:
-        render_reader_page(stories)
+        render_reader_page()
 
 
 if __name__ == "__main__":
